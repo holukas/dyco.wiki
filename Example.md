@@ -101,7 +101,7 @@ Each example file contains 30 minutes of data, therefore we set the parameter to
 For pandas DateOffset options see [here](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#offset-aliases).   
 Other examples: '10T': each file contains data recorded over 10 minutes; '1T' one minute; '60S' = 60 seconds; '600S' 600 seconds; etc...
 
-* `lgs_winsize=100`: int
+* `lgs_winsize=100`: int  
 Initial size of the time window in which the lag is searched given as number of records. Used in Phase 1 only, since Phase 2 uses results from Phase 1, and Phase 3 uses results from Phase 2.    
 In this example data files were recorded at 20Hz, which means that one record was recorded every 0.05s. Therefore, a window size of +/- `100` records corresponds to a lag search time window of +/- 5 seconds. Generally, it is better to set this parameter to a relatively high number, e.g. `1000`, because the time window is automatically narrowed down after this initial time window.
 
