@@ -92,12 +92,14 @@ Defines how many of the found files should be used. False means no limit and all
 Useful if the script is tested on a small subset of the dataset.  
 In this example, we want to use all 10 files and therefore use `False`.
 
-
 * `file_generation_res='30T'`: 
 One file generated every 30 minutes
 
-* `file_duration='30T'`:
-Duration of one data file is 30 minutes
+* `file_duration='30T'`: str (pandas DateOffset)  
+Duration of one data file.  
+Each example file contains 30 minutes of data, therefore we set the parameter to `30T`.  
+For pandas DateOffset options see [here](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#offset-aliases).   
+Other examples: '10T': each file contains data recorded over 10 minutes; '1T' one minute; '60S' = 60 seconds; '600S' 600 seconds; etc...
 
 * `lgs_num_iter=3`:
 Number of lag search iterations in Phase 1 and 2 (Phase 3 is only 1 iteration)
