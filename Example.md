@@ -122,8 +122,8 @@ Example: `0.9`: include all bins to each site of the peak bin until 90% of the t
 
 * `lgs_segment_dur='30T'`: str (pandas DateOffset)  
 Segment duration for lag determination. If it is the same as `file_duration`, the lag time for the complete file is calculated from all file data. If it is shorter than `file_duration`, then the file data is split into segments and the lag time is calculated for each segment separately.  
-Examples:  
-  - `'30T'`: calculates lag times for 30-minute segments.  
+In this example, we choose '30T'` to calculate lag times for 30-minute segments.  
+Other examples:
   - `'10T'`: calculates lag times for 10-minute segments.  
   - With the settings `file_duration='30T'` and `lgs_segments_dur='10T'` the 30-minute data file is split into three 10-minute segments and the lag time is determined in each of the segments, yielding three lag times.
   
