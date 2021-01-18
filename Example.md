@@ -129,14 +129,9 @@ Examples:
   
 For pandas DateOffset options see [here](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#offset-aliases).
 
-* `target_lag=0`: int
+* `target_lag=0`: int  
 The target lag given in records to which lag times of all files are normalized. A negative number means that `var_lagged` lags x records behind `var_reference`. The raw data files will be processed and new raw data files, where `var_target` variables were shifted to `target_lag`, are produced.
 Example: `0`: Time lags between `var_reference` and `var_target` will be (close to) zero after processing.  
 
 * `del_previous_results=True`: bool  
 If `True`, delete all previous results in `indir`. If `False`, search for previously calculated results and continue.
-
-
-
-
-
