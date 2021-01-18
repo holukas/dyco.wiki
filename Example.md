@@ -101,11 +101,14 @@ Each example file contains 30 minutes of data, therefore we set the parameter to
 For pandas DateOffset options see [here](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#offset-aliases).   
 Other examples: '10T': each file contains data recorded over 10 minutes; '1T' one minute; '60S' = 60 seconds; '600S' 600 seconds; etc...
 
-* `lgs_num_iter=3`:
-Number of lag search iterations in Phase 1 and 2 (Phase 3 is only 1 iteration)
+* `lgs_winsize=100`: int
+Initial size of the time window in which the lag is searched given as number of records. Used in Phase 1 only, since Phase 2 uses results from Phase 1, and Phase 3 uses results from Phase 2.    
+In this example data files were recorded at 20Hz, which means that one record was recorded every 0.05s. Therefore, a window size of +/- `100` records corresponds to a lag search time window of +/- 5 seconds. Generally, it is better to set this parameter to a relatively high number, e.g. `1000`, because the time window is automatically narrowed down after this initial time window.
 
-* `lgs_winsize=100`:
-Initial window size +/-, given as number of records, used in iteration 1
+* `lgs_num_iter=3`: int  
+Number of lag search iterations in Phase 1 and 2 (Phase 3 is only 1 iteration).  
+Before each iteration, the time window for the lag search is narrowed down, taking into account results from the previous iteration. Exception is the first iteration for which the time window as given in `lgs_winsize` is used. Generally, it is advisable to keep the number of iterations as low as possible. During iteration 1 (i1), the time lag is searched in a time window with the size as defined in `lgs_winsize`. Then, the lag window is narrowed down using results from i1. This adjusted time window is then used in i2 to again search lag times for the same data. Likewise, i3 uses an adjusted search window based on results from i2.  
+In this example three iterations were found to produce good results for this dataset.
 
 * `lgs_hist_remove_fringe_bins=True`:
 Remove fringe bins in histogram of found lag times for winsize adjustments
