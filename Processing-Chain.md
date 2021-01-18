@@ -19,3 +19,19 @@ During Phase 1, the time lag between a reference variable (e.g. wind) and the la
 However, after 28 Oct most lags are found closer to -400, indicating a systematic shift in the data. This occurs when the time synchronization of the two instruments (sonic anemometer and gas analyzer) did not work.  
 **Blue arrows** show how DYCO corrects the daily default time lags for each 30-minute data file.   
 The **green bar** shows the daily default lag after Phase 1, iteration 3. Since all files in this example were normalized to zero lag, the new daily default lag is represented by a straight line.
+
+# Phase 2
+
+_description coming soon_
+
+![Results after Phase 2, iteration 3](https://github.com/holukas/dyco/blob/main/images/fig_PHASE-2_ITERATION-3_TIMESERIES-PLOT_segment_lag_times_iteration.png)
+
+# Phase 3
+
+_description coming soon_
+
+![Results after Phase 3](https://github.com/holukas/dyco/blob/main/images/fig_PHASE-3_FINAL_TIME_LAGS_FOR_REFERENCE_VAR.png)
+
+# Phase 4
+
+_description coming soon_
