@@ -110,20 +110,33 @@ Number of lag search iterations in Phase 1 and 2 (Phase 3 is only 1 iteration).
 Before each iteration, the time window for the lag search is narrowed down, taking into account results from the previous iteration. Exception is the first iteration for which the time window as given in `lgs_winsize` is used. Generally, it is advisable to keep the number of iterations as low as possible. During iteration 1 (i1), the time lag is searched in a time window with the size as defined in `lgs_winsize`. Then, the lag window is narrowed down using results from i1. This adjusted time window is then used in i2 to again search lag times for the same data. Likewise, i3 uses an adjusted search window based on results from i2.  
 In this example three iterations were found to produce good results for this dataset.
 
-* `lgs_hist_remove_fringe_bins=True`:
-Remove fringe bins in histogram of found lag times for winsize adjustments
+* `lgs_hist_remove_fringe_bins=True`: bool  
+Remove fringe bins in histogram of found lag times.  
+During the lag search iterations, the time window in which the lag is searched is continuously narrowed down and gets smaller and smaller. To narrow down the time window, the histogram of found lag times is checked for the peak distribution. However, in case of low signal-to-noise ratios the lag search yields less clear results and found lag times tend to accumulate in the fringe bins of the histogram, i.e. in the very first and last bins. This accumulation sometimes creates non-desirable peak bins in the histogram. Therefore, the first and last bin of the histogram can be removed before the lag search time window is narrowed down. If `True`, the first and last bins of the histogram are removed before the time window for lag search is adjusted.
 
-* `lgs_hist_perc_thres=0.9`:
-Cumulative % threshold in histogram of found lag times, expand bins around peak
+* `lgs_hist_perc_thres=0.9`: float between 0.1 and 1  
+Cumulative percentage threshold in histogram of found lag times.  
+The time window for lag search during each iteration (i) is narrowed down based on the histogram of all found lag times from the previous iteration (i-1). Is set to 1 if > 1 or set to 0.1 if < 0.1.  
+During each iteration and after lag times were determined for all files and segments, a histogram of found lag times is created to identify the histogram bin in which most lag times (most counts) were found (peak bin). To narrow down the time window for lag search during the next iteration (i+1), the bins around the peak bin are included until a certain percentage of the total values is reached over the expanded bin range, centered on the peak bin.  
+Example: `0.9`: include all bins to each site of the peak bin until 90% of the total found lag times (counts) are included. The time window for the lag search during the next iteration (i+1) is determined by checking the left side (start) of the first included bin and the right side (end) of the last included bin.
 
-* `lgs_segment_dur='30T'`:
-Segment duration, e.g. calc lag for 10min segments
+* `lgs_segment_dur='30T'`: str (pandas DateOffset)  
+Segment duration for lag determination. If it is the same as `file_duration`, the lag time for the complete file is calculated from all file data. If it is shorter than `file_duration`, then the file data is split into segments and the lag time is calculated for each segment separately.  
+Examples:  
+  - `'30T'`: calculates lag times for 30-minute segments.  
+  - `'10T'`: calculates lag times for 10-minute segments.  
+  - With the settings `file_duration='30T'` and `lgs_segments_dur='10T'` the 30-minute data file is split into three 10-minute segments and the lag time is determined in each of the segments, yielding three lag times.
+  
+For pandas DateOffset options see [here](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#offset-aliases).
 
-* `del_previous_results=True`:
-Danger zone! True deletes all previous output in outdir
+* `target_lag=0`: int
+The target lag given in records to which lag times of all files are normalized. A negative number means that `var_lagged` lags x records behind `var_reference`. The raw data files will be processed and new raw data files, where `var_target` variables were shifted to `target_lag`, are produced.
+Example: `0`: Time lags between `var_reference` and `var_target` will be (close to) zero after processing.  
 
-* `target_lag=0`:
-Normalize lag time for *var_target* to target_lag, in records
+* `del_previous_results=True`: bool  
+If `True`, delete all previous results in `indir`. If `False`, search for previously calculated results and continue.
+
+
 
 
 
