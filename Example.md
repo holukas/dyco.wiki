@@ -1,5 +1,7 @@
 In this example, we install DYCO from pip and then use it in a small example script to find the time lag between two signals. We then remove the found time lag also from three other signals.
 
+If you want to follow along with this example and run it on your computer, you can download the example data and example script [here](https://github.com/holukas/dyco/tree/main/example).
+
 # Installation
 
 You can install `DYCO` using pip. The most current version at the time of writing is `DYCO v1.0.6`.  
@@ -15,6 +17,8 @@ This example uses 20Hz raw data of turbulent wind and the greenhouse gases CO2 (
 We will use 10 raw data files with data from 24 Oct 2016, recorded between 11:00 and 15:30. Each of these files contains 30 minutes of raw data:   
 `20161024100000.csv  20161024110000.csv  20161024120000.csv  20161024130000.csv  20161024140000.csv`  
 `20161024103000.csv  20161024113000.csv  20161024123000.csv  20161024133000.csv  20161024143000.csv`
+
+Note that in practice, considerably more than 10 files would be used with `DYCO`. Normally the script should be run on a dataset that consists of at least several days of data, but for the purpose of this example 10 files are sufficient. For the research site Davos, `DYCO` is used on multi-year datasets.
 
 Each of these files contains more data than the variables we are interested in.
 
@@ -42,4 +46,51 @@ First we want to remove the time lag between the wind variable and the CO2 varia
 * Recommended usage is to import the DYCO package in your project via `import dyco`.
 * At the moment it is also necessary to include the import `from pathlib import Path`.
 * The script is started with `dyco.run(**args)`, please see the example file for more info.
+
+## Parameters
+
+At the moment (v1.0.6) the `dyco.run(**args)` method takes 19 parameters and is therefore not optimized for command line input. In the following, we will look at all parameter in the context of this example.
+
+* `var_reference='w_ms-1_rot_turb'`: str  
+Reference variable. 'w_ms-1_rot_turb` is the column name of the turbulent wind in the data file.  
+This is the unlagged signal that is recorded at the given timestamp. Lags are determined in relation to this signal. 
+
+* `var_lagged='co2_ppb_qcl_turb'`: str  
+Lagged variable. 'co2_ppb_qcl_turb' is the column name of the turbulent CO2 measurements in the data file.  
+This is the lagged signal. The time lag of this signal is determined in relation to the reference signal `var_reference`.
+
+* `var_target=['co2_ppb_qcl_turb', 'n2o_ppb_qcl', 'ch4_ppb_qcl']`: list of str  
+Target columns. Column names of the variables the lag that was found between `var_reference` and `var_lagged` should be applied to.  
+
+* `indir=Path('L:/Dropbox/luhk_work/programming/DYCO_Dynamic_Lag_Compensation/example/input_data')`: Path
+Source folder that contains the data files.  
+At the moment (v1.0.6) it is necessary to provide the full path like given in the example.
+
+* `outdir=Path('L:/Dropbox/luhk_work/programming/DYCO_Dynamic_Lag_Compensation/example/output')`: Path  
+Output folder for results.  
+At the moment (v1.0.6) it is necessary to provide the full path like given in the example. No extra subfolder is created, results are directly output to this folder.
+
+* `fnm_pattern='2016*.csv'`: str, accepts regex  
+Filename pattern for raw data file search.  
+Example files are named e.g. `20161024100000.csv`, whereby the filename contains date and time info (year, month, day, hours, minutes, seconds). Here, all files are csv files that start with 2016.
+
+* `fnm_date_format='%Y%m%d%H%M%S'`: str  
+Filename date format as datetime format strings. Is used to parse the date and time info from the filename of found files. Only files found with `fnm_pattern` will be parsed.  
+With the data file named '20161015123000.csv' the corresponding setting is: fnm_date_format='%Y%m%d%H%M%S'  
+For format codes see e.g. [here](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes).
+
+* dat_recs_timestamp_format='%Y-%m-%d %H:%M:%S.%f',  # Timestamp format for each row record, will be created if False
+* dat_recs_nominal_timeres=0.05,  # Nominal (expected) time resolution, one record every x seconds
+* files_how_many=False,  # Limit number of files to use
+* file_generation_res='30T',  # One file generated every 30 minutes
+* file_duration='30T',  # Duration of one data file is 30 minutes
+* lgs_num_iter=3,  # Number of lag search iterations in Phase 1 and 2 (Phase 3 is only 1 iteration)
+* lgs_winsize=100,  # Initial window size +/-, given as number of records, used in iteration 1
+* lgs_hist_remove_fringe_bins=True,  # Remove fringe bins in histogram of found lag times for winsize adjustments
+* lgs_hist_perc_thres=0.9,  # Cumulative % threshold in histogram of found lag times, expand bins around peak
+* lgs_segment_dur='30T',  # Segment duration, e.g. calc lag for 10min segments
+* del_previous_results=True,  # Danger zone! True deletes all previous output in outdir
+* target_lag=0)  # Normalize lag time for *var_target* to target_lag, in records
+
+
 
