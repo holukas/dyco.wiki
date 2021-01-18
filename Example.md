@@ -75,22 +75,50 @@ Filename pattern for raw data file search.
 Example files are named e.g. `20161024100000.csv`, whereby the filename contains date and time info (year, month, day, hours, minutes, seconds). Here, all files are csv files that start with 2016.
 
 * `fnm_date_format='%Y%m%d%H%M%S'`: str  
-Filename date format as datetime format strings. Is used to parse the date and time info from the filename of found files. Only files found with `fnm_pattern` will be parsed.  
+Filename date format as datetime format strings. Is used to parse the date and time info from the filename of found files. Only files found with `fnm_pattern` will be parsed. At the momen (v1.0.6) the filename must contain datetime information.
 With the data file named '20161015123000.csv' the corresponding setting is: fnm_date_format='%Y%m%d%H%M%S'  
 For format codes see e.g. [here](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes).
 
-* dat_recs_timestamp_format='%Y-%m-%d %H:%M:%S.%f',  # Timestamp format for each row record, will be created if False
-* dat_recs_nominal_timeres=0.05,  # Nominal (expected) time resolution, one record every x seconds
-* files_how_many=False,  # Limit number of files to use
-* file_generation_res='30T',  # One file generated every 30 minutes
-* file_duration='30T',  # Duration of one data file is 30 minutes
-* lgs_num_iter=3,  # Number of lag search iterations in Phase 1 and 2 (Phase 3 is only 1 iteration)
-* lgs_winsize=100,  # Initial window size +/-, given as number of records, used in iteration 1
-* lgs_hist_remove_fringe_bins=True,  # Remove fringe bins in histogram of found lag times for winsize adjustments
-* lgs_hist_perc_thres=0.9,  # Cumulative % threshold in histogram of found lag times, expand bins around peak
-* lgs_segment_dur='30T',  # Segment duration, e.g. calc lag for 10min segments
-* del_previous_results=True,  # Danger zone! True deletes all previous output in outdir
-* target_lag=0)  # Normalize lag time for *var_target* to target_lag, in records
+* `dat_recs_timestamp_format='%Y-%m-%d %H:%M:%S.%f'`: str  
+Timestamp format for each row record in the data files, will be created if False.  
+The timestamp for each row in the example files looks like this e.g. `2016-10-24 10:00:00.024999` and contains year, month, day, hours, minutes, seconds and also microseconds. 
+
+* `dat_recs_nominal_timeres=0.05`: float
+Nominal (expected) time resolution of data records in the files, given as one record every x seconds.  
+The example files were recorded at 20Hz, which corresponds to one measurement every 0.05 seconds.
+
+* `files_how_many=False`: int or False  
+Defines how many of the found files should be used. False means no limit and all files that were found are used.  
+Useful if the script is tested on a small subset of the dataset.  
+In this example, we want to use all 10 files and therefore use `False`.
+
+
+* `file_generation_res='30T'`: 
+# One file generated every 30 minutes
+
+* `file_duration='30T'`:
+# Duration of one data file is 30 minutes
+
+* `lgs_num_iter=3`:
+# Number of lag search iterations in Phase 1 and 2 (Phase 3 is only 1 iteration)
+
+* `lgs_winsize=100`:
+# Initial window size +/-, given as number of records, used in iteration 1
+
+* `lgs_hist_remove_fringe_bins=True`:
+# Remove fringe bins in histogram of found lag times for winsize adjustments
+
+* `lgs_hist_perc_thres=0.9`:
+# Cumulative % threshold in histogram of found lag times, expand bins around peak
+
+* `lgs_segment_dur='30T'`:
+# Segment duration, e.g. calc lag for 10min segments
+
+* `del_previous_results=True`:
+# Danger zone! True deletes all previous output in outdir
+
+* `target_lag=0`:
+# Normalize lag time for *var_target* to target_lag, in records
 
 
 
