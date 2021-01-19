@@ -7,7 +7,7 @@ The processing chain comprises 4 Phases.
 
 **First normalization to daily default time lag**
 
-During Phase 1, the time lag between a reference variable (e.g. wind) and the lagged variable (e.g. atmospheric CO2) is calculated. The time window for this lag search is iteratively narrowed down (default 3 iterations). Detected time lags are analyzed and the default time lag for each day is calculated. Variables of interest are then compensated for found daily default lags. 
+During Phase 1, the time lag between a reference variable (e.g. wind) and the lagged variable (e.g. atmospheric CO2) is calculated by **covariance maximization**. The time window for this lag search is iteratively narrowed down (default 3 iterations). Detected time lags are analyzed and the default time lag for each day is calculated. Variables of interest are then compensated for found daily default lags. 
 
 **Daily default time lags** are calculated from a selection of high-quality covariance peaks during lag search:
 * First, lag times found for a specific day are pooled with lags found for the day before and the day after.
@@ -56,4 +56,12 @@ _This means that if a time lag is found within the acceptance limits, it is acce
 
 **Output overview plots**
 
-_description coming soon_
+Central results of the analysis are collected in a `SUMMARY` folder, e.g. Figures 2-4. In addition, a summary plot for covariances is produced (see Fig. 5).
+
+![Covariance evolution from Phase 1 to Phase 3](https://github.com/holukas/dyco/blob/main/images/fig_summary_covariance_evolution.png)
+
+> **Figure 5**: Covariance evolution for half-hourly data from Phase 1 to Phase 3.  
+In this example, negative values represent an uptake of CO2 from the atmosphere to the biosphere (carbon sink), while positive values mean an emission of CO2 from the biosphere to the atmosphere (carbon source).  
+The **upper panel** shows that half-hourly covariances (raw CO2 fluxes) after Phase 3 are less noisy (less outliers) than covariances from Phases 1 and 2.  
+The **lower panel** shows cumulative covariances for the different Phases. In this example, the cumulative covariances correspond to the raw ecosystem flux of CO2 (the CO2 exchange between the biosphere and the atmosphere).  
+**How to interpret this plot**: The Phase 3 cumulative covariance in the lower panel (green) is less negative than the cumulative covariances from Phases 1 and 2, i.e. the cumulative carbon uptake was lower. This indicates that (1) noisy covariances can lead to an overestimation of the cumulative carbon flux and therefore the ecosystem carbon budget, and (2) the carbon uptake is potentially overestimated without lag normalization.
