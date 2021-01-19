@@ -13,7 +13,7 @@ During Phase 1, the time lag between a reference variable (e.g. wind) and the la
 * First, lag times found for a specific day are pooled with lags found for the day before and the day after.
 * Second, the median of the pooled data is calculated.
 * This is done for each day in the dataset, yielding one default time lag for each day.
-* In essence, the daily default time lag for a specific day is the median of found high-quality lags around that day.
+* In essence, the daily default time lag for a specific day is the median of found high-quality lags around that day and thus indicates where the "true" lag between the two variables (reference variable and lagged variable) can be found.
 
 ![Results from Phase 1](https://github.com/holukas/dyco/blob/main/images/fig_PHASE-1_ITERATION-3_TIMESERIES-PLOT_segment_lag_times_iteration.png)
 > **Figure 2**: Found time lags after Phase 1, iteration 3. Analysis of time lags using high-resolution (20Hz) data from the resarch site [Davos in Switzerland](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-dav-davos/site-info-ch-dav/).  
@@ -38,9 +38,19 @@ As a result of Phase 1, the daily default time lags (yellow bars) were already c
 
 **Correction for instantaneous time lags**
 
-_description coming soon_
+Phase 3 utilizes results from Phase 2 to finalize time lags between the reference variable (e.g. wind) and the lagged variable (e.g. atmospheric CO2). To this end, the instantaneous time lag between the two variables is searched in a narrow window of +/- 100 records around the daily default time lags found in Phase 2. The instantaneous time lag is calculated for each data file (in this example for each 30-minute file). Basically, Phase 1 and Phase 2 prepare the data to facilitate the search for the instantaneous lag in a small time window during Phase 3.  
+
+The instantaneous time lags found for the lagged variable (e.g. CO2) are then applied to all target variables (e.g. N2O, CH4) and **new lag-compensated data files** are produced. 
 
 ![Results after Phase 3](https://github.com/holukas/dyco/blob/main/images/fig_PHASE-3_FINAL_TIME_LAGS_FOR_REFERENCE_VAR.png)
+
+>**Figure 4**: Found instantaneous time lags after Phase 3.  
+**Yellow data points** show found time lags for half-hourly data in a narrow lag search window of +/- 100 records.  
+The **black solid line** (zero line) corresponds to the daily default time lag after Phase 2, where all files were normalized to a target lag of 0.
+**Dashed lines** show lag acceptance limits: time lags found between the upper and lower lag acceptance limit are accepted as final instantaneous lag.  
+**Black data points** show the final time lag for the respective half-hourly time period.  
+**Green data points** show time periods where the time lag was set to the daily default time lag because the instantaneous lag search yielded a time lag that was outside the acceptance limits (dashed lines).  
+_This means that if a time lag is found within the acceptance limits, it is accepted as the final instantaneous lag (black data points circled yellow). If the time lag is found outside the acceptance limits (empty yellow data points), the respective lag is set to the daily default lag (black data points circled green). The empty yellow data points are therefore ignored._
 
 # Phase 4
 
