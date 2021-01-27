@@ -90,12 +90,14 @@ Duration of one data file. Must be given as *pandas DateOffset* string, for opti
 
 ### -dtf DATATIMESTAMPFORMAT, --datatimestampformat DATATIMESTAMPFORMAT
 
-Timestamp format for each row record in the data files. If set to `None`, a timestamp will be created for each row. For datetime format codes see e.g. [here](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes). (default: `%Y-%m-%d %H:%M:%S.%f`)
+Timestamp format for each row record in the data files. If set to `None`, a timestamp will be created for each row. For datetime format codes see e.g. [here](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes). (default: `"%Y-%m-%d %H:%M:%S.%f"`)
+
+**Important**: If the timestamp contains empty characters (e.g. a space between `%d` and `%H` like in the example) it is necessary to use double quotes.
 
 - *Examples*:
-  - `-dtf %Y-%m-%d %H:%M:%S.%f ` to correctly parse *2016-10-24 10:00:00.024999*
-  - `-dtf %Y/%m/%d %H%M%S ` to correctly parse *2016/10/24 100000*
-  - `-dtf %Y%m%d%H%M ` to correctly parse *201610241000*
+  - `-dtf "%Y-%m-%d %H:%M:%S.%f" ` to correctly parse *2016-10-24 10:00:00.024999*. Note that double quotes are necessary because the timestamp contains an empty character between `%d` and `%H`.
+  - `-dtf %Y/%m/%d_%H%M%S ` to correctly parse *2016/10/24_100000* (no double quotes needed because there is no empty space)
+  - `-dtf %Y%m%d%H%M ` to correctly parse *201610241000* (also no double quotes needed)
 
 ### -dres DATANOMINALTIMERES, --datanominaltimeres DATANOMINALTIMERES
 
