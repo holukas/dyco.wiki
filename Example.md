@@ -45,5 +45,5 @@ In the command line interface, example with full arguments:
 
 `python dyco.py w_ms-1_rot_turb co2_ppb_qcl_turb n2o_ppb_qcl ch4_ppb_qcl -i C:/bico/input_data -o C:/bico/output -fnd %Y%m%d%H%M%S -fnp *.csv -flim 0 -fgr 30T -fdur 30T -dtf "%Y-%m-%d %H:%M:%S.%f" -dres 0.05 -lss 30T -lsw 1000 -lsi 3 -lsf 1 -lsp 0.9 -lt 0 -del 0`
 
-For an overview of arguments see here: [Usage](https://github.com/holukas/dyco/wiki/Usage)
+For an overview of arguments see here: [Usage](https://github.com/holukas/dyco/wiki/Usage)  
 Output folders are described here: [Results Output Folders](https://github.com/holukas/dyco/wiki/Results-Output-Folders)
