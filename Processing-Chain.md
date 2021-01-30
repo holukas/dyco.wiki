@@ -5,15 +5,15 @@ The processing chain comprises 4 Phases.
 
 # Phase 1
 
-**First normalization to daily default time lag**
+**First normalization to daily default _reference_ lag**
 
-During Phase 1, the time lag between a reference variable (e.g. wind) and the lagged variable (e.g. atmospheric CO2) is calculated by **covariance maximization**. The time window for this lag search is iteratively narrowed down (default 3 iterations). Detected time lags are analyzed and the default time lag for each day is calculated. Variables of interest are then compensated for found daily default lags. 
+**Phase 1** removes the daily default *reference* lag from *reference* and *target* variables. This is achieved by first calculating the time lag between the turbulent fluctuations of the vertical wind and the turbulent measurements of the *reference* variable (e.g. atmospheric CO<sub>2</sub>) by covariance maximization. The time window for this lag search is iteratively narrowed down (default 3 iterations). Detected time lags are analyzed and daily default *reference* lags are calculated from a selection of high-quality covariance peaks found around the respective date. The *reference* variable and *target* variables are then  compensated for found daily default *reference* lags and saved to new files.
 
-**Daily default time lags** are calculated from a selection of high-quality covariance peaks during lag search:
-* First, lag times found for a specific day are pooled with lags found for the day before and the day after.
-* Second, the median of the pooled data is calculated.
-* This is done for each day in the dataset, yielding one default time lag for each day.
-* In essence, the daily default time lag for a specific day is the median of found high-quality lags around that day and thus indicates where the "true" lag between the two variables (reference variable and lagged variable) can be found.
+> **Daily default time lags** are calculated from a selection of high-quality covariance peaks during lag search:
+> * First, lag times found for a specific day are pooled with lags found for the day before and the day after.
+> * Second, the median of the pooled data is calculated.
+> * This is done for each day in the dataset, yielding one default time lag for each day.
+> * In essence, the daily default time lag for a specific day is the median of found high-quality lags around that day and thus indicates where the "true" lag between the two variables (reference variable and lagged variable) can be found.
 
 ![Results from Phase 1](https://github.com/holukas/dyco/blob/main/images/fig_PHASE-1_ITERATION-3_TIMESERIES-PLOT_segment_lag_times_iteration.png)
 > **Figure 2**: Found time lags after Phase 1, iteration 3. Analysis of time lags using high-resolution (20Hz) data from the resarch site [Davos in Switzerland](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-dav-davos/site-info-ch-dav/).  
@@ -27,7 +27,7 @@ The **green bar** shows the daily default lag after Phase 1, iteration 3. Since 
 
 **Second normalization to daily default time lag (refinement of Phase 1 results)**
 
-Phase 2 comprises the exact same processing steps as Phase 1, with the difference that instead of the original input files the normalized files produced during Phase 1 are used. Settings used in Phase 2 are based on results from Phase 1. 
+**Phase 2** comprises the exact same processing steps as Phase 1, with the  difference that instead of the original input files the normalized files produced during Phase 1 are used. In essence, Phase 2 refines *reference* results from Phase 1. Since the *reference* time series data were already compensated for daily default *reference* lags during the previous phase, Phase 2 can apply a much narrower time window during *reference* lag search. Settings used in Phase 2 are based on results from Phase 1.
 
 ![Results after Phase 2, iteration 3](https://github.com/holukas/dyco/blob/main/images/fig_PHASE-2_ITERATION-3_TIMESERIES-PLOT_segment_lag_times_iteration.png)
 
@@ -38,9 +38,7 @@ As a result of Phase 1, the daily default time lags (yellow bars) were already c
 
 **Correction for instantaneous time lags**
 
-Phase 3 utilizes results from Phase 2 to finalize time lags between the reference variable (e.g. wind) and the lagged variable (e.g. atmospheric CO2). To this end, the instantaneous time lag between the two variables is searched in a narrow window of +/- 100 records around the daily default time lags found in Phase 2. The instantaneous time lag is calculated for each data file (in this example for each 30-minute file). Basically, Phase 1 and Phase 2 prepare the data to facilitate the search for the instantaneous lag in a small time window during Phase 3.  
-
-The instantaneous time lags found for the lagged variable (e.g. CO2) are then applied to all target variables (e.g. N2O, CH4) and **new lag-compensated data files** are produced. 
+**Phase 3** detects the final instantaneous lags between the turbulent wind and the *reference* variable. Due to the compensation for daily default time lags in preceding Phases, instantaneous lags for each time period are now found close to zero. Therefore, a narrow window of +/- 100 records can be applied for the final lag search. Lags found within the acceptance limit of +/- 50 records are selected as the final instantaneous *reference* lag for the respective time period. For time periods with lags outside the acceptance limits, the final instantaneous *reference* lag is set to zero. Final instantaneous *reference* time lags are then applied to the *target* variables and lag-compensated files are produced.
 
 ![Results after Phase 3](https://github.com/holukas/dyco/blob/main/images/fig_PHASE-3_FINAL_TIME_LAGS_FOR_REFERENCE_VAR.png)
 
