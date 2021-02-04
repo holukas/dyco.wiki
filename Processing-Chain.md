@@ -1,4 +1,4 @@
-![DYCO processing chain](https://github.com/holukas/dyco/blob/main/images/fig_processing_chain.jpg)  
+![DYCO processing chain](https://github.com/holukas/dyco/blob/main/images/dyco_processing_chain.png)  
 > **Figure 1**: The 4 Phases of the DYCO processing chain.  
   
 The processing chain comprises 4 Phases.  
