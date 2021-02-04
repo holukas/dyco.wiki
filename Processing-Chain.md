@@ -1,5 +1,5 @@
 ![DYCO processing chain](https://github.com/holukas/dyco/blob/main/images/dyco_processing_chain.png)  
-> **Figure 1**: The 4 Phases of the DYCO processing chain.  
+> **Figure 1**: The 4 Phases of the DYCO processing chain. DYCO uses eddy covariance raw data files as input and produces lag-compensated raw data files as output.  
   
 The processing chain comprises 4 Phases.  
 
