@@ -45,5 +45,27 @@ In the command line interface, example with full arguments:
 
 `python dyco.py w_ms-1_rot_turb co2_ppb_qcl_turb co2_ppb_qcl_turb n2o_ppb_qcl ch4_ppb_qcl -i C:/bico/input_data -o C:/bico/output -fnd %Y%m%d%H%M%S -fnp *.csv -flim 0 -fgr 30T -fdur 30T -dtf "%Y-%m-%d %H:%M:%S.%f" -dres 0.05 -lss 30T -lsw 1000 -lsi 3 -lsf 1 -lsp 0.9 -lt 0 -del 0`
 
+`DYCO` starts processing, searches the time lags between turbulent wind and turbulent CO2, and finally compensates the target variables for found reference lags. Lag-compensated files are produced, ready to be used for the flux calculations.
+
 For an overview of arguments see here: [Usage](https://github.com/holukas/dyco/wiki/Usage)  
-Output folders are described here: [Results Output Folders](https://github.com/holukas/dyco/wiki/Results-Output-Folders)
+Output folders created by `DYCO` are described here: [Results Output Folders](https://github.com/holukas/dyco/wiki/Results-Output-Folders)
+
+# Example for N2O fluxes
+
+The lag-compensated files from Phase 3 can be directly used in flux calculation software. In this example, EddyPro (v7.0.6, LI-COR Biosciences, [source code](https://github.com/LI-COR/eddypro-engine)) was used to calculate final N2O fluxes. Although the N2O signal was already compensated for CO2 lags, it is likely that the _true_ N2O lag is not _exactly_ the same as for CO2. Therefore, For the final lag search, a small time window of +/- 2 seconds was applied to allow for some jitter around the normalized zero lag.
+
+## One week of low fluxes
+
+Figure 1 shows one week of low N2O fluxes from the forest site, recorded in October 2016. After the application of `DYCO`, fluxes show less noise and are generally found closer to the zero line (Figure 1a). Cumulative nitrogen emissions, calculated from the `DYCO` lag-compensated files, were 25% lower than from original raw data files (`DYCO` files: 2.69 g N2O-N ha-1 week-1; original raw data files: 3.34 g N2O-N ha-1 week-1; Figure 1b).
+
+![N2O fluxes](https://github.com/holukas/dyco/blob/main/images/fig_n2o_fluxes_before_after_dyco_CH-DAV_15-21Oct2016.png)
+**Figure 1**. *Comparison of N<sub>2</sub>O fluxes from the forest site [Davos](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-dav-davos/site-info-ch-dav/) in Switzerland. Shown are fluxes calculated from original EC raw data files (blue) and fluxes calculated from raw data files that were pre-processed with DYCO (red). No quality checks were applied. **(a)** Half-hourly N<sub>2</sub>O fluxes calculated with EddyPro.  **(b)** Cumulative N<sub>2</sub>O-N fluxes between 15 Oct and 22 Oct 2016.*
+
+## Successful lag-drift correction
+
+Figure 2 gives an example how `DYCO` compensated a systematic (and therefore problematic) drift in lag times. The lag drift starts around 27 Oct and is difficult to account for in current flux processing chains. Here, `DYCO` succesfully identified and removed the lag drift (see [Figure 2 in Processing Chain, Phase 1](https://github.com/holukas/dyco/wiki/Processing-Chain#phase-1)). Cumulative nitrogen fluxes showed weak emission for `DYCO` files (1.36 g N2O-N ha-1 week-1), in contrast to the weak uptake detected for original raw data files (-0.59 g N2O-N ha-1 week-1).
+
+![N2O fluxes](https://github.com/holukas/dyco/blob/main/images/fig_n2o_fluxes_before_after_dyco_CH-DAV_25-31Oct2016.png)
+**Figure 2**. *Comparison of N<sub>2</sub>O fluxes during one week in October 2016 where a systematic jump in time lags occurred, recorded at the forest site [Davos](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-dav-davos/site-info-ch-dav/) in Switzerland. Shown are fluxes calculated from original EC raw data files (blue) and fluxes calculated from raw data files that were pre-processed with DYCO (red). No quality checks were applied. **(a)** Half-hourly N<sub>2</sub>O fluxes calculated with EddyPro.  **(b)** Cumulative N<sub>2</sub>O-N fluxes between 25 Oct and 31 Oct 2016.*
+
+For more information about the `DYCO` processing chain see here: [Processing Chain](https://raw.githubusercontent.com/holukas/dyco/main/images/dyco_processing_chain.png)
