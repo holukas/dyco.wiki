@@ -18,6 +18,8 @@ We will use 10 raw data files with data from 24 Oct 2016, recorded between 11:00
 `20161024100000.csv  20161024110000.csv  20161024120000.csv  20161024130000.csv  20161024140000.csv`  
 `20161024103000.csv  20161024113000.csv  20161024123000.csv  20161024133000.csv  20161024143000.csv`
 
+--> The 10 example files are available for download here: [example/input_data](https://github.com/holukas/dyco/tree/main/example/input_data).
+
 Note that in practice, considerably more than 10 files would be used with `DYCO`. Normally the script should be run on a dataset that consists of at least several days of data, but for the purpose of this example 10 files are sufficient. For the research site Davos, `DYCO` is used on multi-year datasets.
 
 Each of these files contains more data than the variables we are interested in.
